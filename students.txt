@@ -1,0 +1,8 @@
+102,Bob Johnson,21,Computer Science,88.25
+103,Charlie Brown,19,Mathematics,76.8
+104,Diana Prince,22,Computer Science,98.4
+105,Eve Wilson,20,Biology,92.15
+106,Frank Davis,21,Physics,84.3
+107,Grace Lee,19,Computer Science,91.5
+108,Henry Wilson,23,Mathematics,78.5
+110,Aman,22,Maths,99.9

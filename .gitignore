@@ -1,0 +1,30 @@
+# Compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Build directories
+build/
+bin/
+obj/
+
+# VS Code
+.vscode/
+
+# Node modules (frontend)
+frontend/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Ignore compiled student app if you prefer to not commit binaries
+student_management.exe

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage - Student Management System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h2>EduManage</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="dashboard" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="students" id="nav-students">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Students</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <p class="current-date" id="current-date">Sunday, June 14, 2026</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="open-report-btn" title="View performance report">
+                        <i class="fa-solid fa-chart-bar"></i>
+                        <span>Report</span>
+                    </button>
+                    <button class="btn btn-secondary" id="open-import-btn" title="Import students from CSV">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span>Import</span>
+                    </button>
+                    <button class="btn btn-secondary" id="open-export-btn" title="Export students to CSV">
+                        <i class="fa-solid fa-file-export"></i>
+                        <span>Export</span>
+                    </button>
+                    <button class="btn btn-primary" id="open-add-modal-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Student</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab Content -->
+            <section class="tab-content active" id="dashboard-tab">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stats-card">
+                        <div class="card-icon color-blue">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="stat-total-students">0</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="card-icon color-green">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="stat-avg-marks">0.0%</h3>
+                            <p>Average Marks</p>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="card-icon color-purple">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="stat-highest-marks">0.0</h3>
+                            <p>Highest Marks</p>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="card-icon color-orange">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="stat-total-courses">0</h3>
+                            <p>Total Courses</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Details -->
+                <div class="dashboard-widgets">
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <h3>Performance by Course</h3>
+                            <span class="badge">Live Analysis</span>
+                        </div>
+                        <div class="course-stats-list" id="course-stats-container">
+                            <!-- Course details populated dynamically -->
+                            <div class="no-data-placeholder">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <p>No data available. Add student records to see performance analysis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students List Tab Content -->
+            <section class="tab-content" id="students-tab">
+                <!-- Filter bar -->
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="Search by name, ID, or course...">
+                    </div>
+                    <div class="filter-actions">
+                        <select id="course-filter-select">
+                            <option value="">All Courses</option>
+                        </select>
+                        <select id="sort-select">
+                            <option value="id-asc">Sort by: ID (Asc)</option>
+                            <option value="id-desc">Sort by: ID (Desc)</option>
+                            <option value="name-asc">Sort by: Name (A-Z)</option>
+                            <option value="marks-desc">Sort by: Marks (High-Low)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="table-container">
+                    <table class="students-table" id="students-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Course</th>
+                                <th>Marks</th>
+                                <th class="text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                            <!-- Dynamic rows go here -->
+                        </tbody>
+                    </table>
+                    <div class="empty-state-message" id="empty-state">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <h3>No Student Records Found</h3>
+                        <p>Click "Add Student" above to insert your first record.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Student Form Modal (Handles Add and Edit) -->
+    <div class="modal-overlay" id="student-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Student Record</h2>
+                <button class="close-modal-btn" id="close-modal-btn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="student-form" class="modal-form">
+                <input type="hidden" id="form-mode" value="add">
+                
+                <div class="form-group">
+                    <label for="student-id">Student ID</label>
+                    <input type="number" id="student-id" placeholder="e.g. 101" min="1" required>
+                    <span class="validation-error" id="id-error"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="student-name">Full Name</label>
+                    <input type="text" id="student-name" placeholder="e.g. John Doe" required>
+                    <span class="validation-error" id="name-error"></span>
+                </div>
+                
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="student-age">Age</label>
+                        <input type="number" id="student-age" placeholder="e.g. 20" min="5" max="100" required>
+                        <span class="validation-error" id="age-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-marks">Marks (%)</label>
+                        <input type="number" id="student-marks" placeholder="e.g. 85.50" min="0" max="100" step="0.01" required>
+                        <span class="validation-error" id="marks-error"></span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="student-course">Course Enrolled</label>
+                    <input type="text" id="student-course" placeholder="e.g. Computer Science" required>
+                    <span class="validation-error" id="course-error"></span>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="save-student-btn">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="delete-modal">
+        <div class="modal-card confirmation-card">
+            <div class="modal-header">
+                <h2>Delete Record?</h2>
+                <button class="close-modal-btn" id="close-delete-modal-btn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <p>Are you sure you want to delete <strong id="delete-student-name"></strong>'s record (ID: <span id="delete-student-id"></span>)? This action is permanent and cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-delete-btn">Cancel</button>
+                <button class="btn btn-danger" id="confirm-delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+        <!-- JavaScript Application -->
+        <script src="app.js"></script>
+    </body>
+</html>
