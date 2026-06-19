@@ -1,4 +1,4 @@
-# Student Management System - Enhanced Version 2.0
+# Student Management System
 
 A full-stack student management application with a modern web GUI, REST API backend, and advanced features.
 
